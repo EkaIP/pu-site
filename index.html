@@ -3,156 +3,187 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project Unlimited — TDU 1 Online Server (OpenTDU 64-bit Fork, CIS / RU)</title>
-  <meta name="description" content="Project Unlimited: non-commercial Test Drive Unlimited (TDU 1) community online server powered by a custom 64-bit Vulkan OpenTDU fork. Default access for RU / BY / KZ, manual HWID whitelist.">
-  <meta name="keywords" content="Project Unlimited, Test Drive Unlimited, TDU 1, TDU1 online server, OpenTDU fork, TDU Platinum 1.21, Vulkan 64-bit, CIS server, Oahu freeride">
+  <title>Project Unlimited — TDU 1 Online Server (OpenTDU 64-bit Vulkan, RU / BY / KZ)</title>
+  <meta name="description" content="Project Unlimited: unofficial non-commercial Test Drive Unlimited (TDU 1) online server built on a custom 64-bit Vulkan OpenTDU fork. Default access for RU, BY and KZ, manual HWID whitelist.">
+  <meta name="keywords" content="Project Unlimited, Test Drive Unlimited, TDU 1, TDU1 online server, OpenTDU 64-bit, TDU Platinum 1.21, Vulkan, Oahu freeride, CIS server">
   <link rel="canonical" href="https://projectunlimited.xyz/">
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta property="og:title" content="Project Unlimited — Test Drive Unlimited (TDU 1) Online">
+  <meta property="og:description" content="Non-commercial CIS/RU Test Drive Unlimited (TDU 1) server on a custom 64-bit Vulkan OpenTDU fork.">
+  <meta property="og:image" content="https://projectunlimited.xyz/logo2.jpg">
+  <meta property="og:url" content="https://projectunlimited.xyz/">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0c0e13;
-      --panel: #131720;
-      --card: #181d28;
-      --border: #262c3a;
-      --accent: #e2be70;
-      --accent-dim: rgba(226, 190, 112, 0.14);
-      --text: #eef1f5;
-      --muted: #98a2b3;
-      --ok: #38c172;
+      --bg: #0b0d11;
+      --panel: #12151b;
+      --panel-2: #161a22;
+      --border: #252b36;
+      --orange: #ff6a00;
+      --orange-hover: #ff8229;
+      --text: #f2f4f8;
+      --muted: #939cab;
+      --green: #2ecc71;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 40px 20px 64px;
+      padding: 28px 18px 56px;
       background:
-        radial-gradient(900px 420px at 15% -5%, rgba(226, 190, 112, 0.12), transparent 65%),
-        radial-gradient(700px 360px at 90% 10%, rgba(56, 193, 114, 0.08), transparent 60%),
+        radial-gradient(960px 380px at 18% -4%, rgba(255, 106, 0, 0.14), transparent 65%),
         var(--bg);
       color: var(--text);
-      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-    .hero {
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .shell {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-top: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 36px;
-      margin-bottom: 18px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(56, 193, 114, 0.12);
-      border: 1px solid rgba(56, 193, 114, 0.32);
-      color: #8ee5b0;
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      border-radius: 12px;
+      overflow: hidden;
       margin-bottom: 16px;
     }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .lead {
-      margin: 0 0 24px;
-      max-width: 740px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-    .actions {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #0b0d11;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .brand .sub {
+      margin-top: 3px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 600;
+    }
+    .brand .vk { font-size: 12px; color: var(--muted); text-decoration: none; }
+    .brand .vk:hover { color: var(--text); }
+    .regions { display: flex; gap: 6px; }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+    }
+    .pill.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .tab { padding: 12px; color: var(--muted); }
+    .tab.active { color: var(--text); border-bottom: 2px solid var(--orange); }
+    .banner {
+      height: 295px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #0b0d11;
+    }
+    .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
+      margin: 20px 24px 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .status-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .status-right { color: var(--muted); font-size: 12px; }
+    .cta-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      padding: 18px 24px 24px;
     }
     .btn {
-      display: inline-block;
-      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 20px;
       border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 700;
       text-decoration: none;
-      border: 1px solid var(--border);
-      transition: border-color 0.15s ease, background 0.15s ease;
+      text-align: center;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #111318;
-      border-color: var(--accent);
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
-    .btn-primary:hover { background: #edd08c; }
-    .btn-ghost {
-      background: var(--card);
-      color: var(--text);
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-orange:hover { background: var(--orange-hover); }
+    .btn-dark { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-dark:hover { border-color: var(--orange); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .val {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .hint {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .split {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      border-radius: 10px;
+      padding: 20px 22px;
     }
     h2 {
-      margin: 0 0 12px;
-      font-size: 16px;
-      color: var(--accent);
-      font-weight: 600;
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
     }
-    ol {
-      margin: 0;
-      padding-left: 18px;
-    }
-    li { margin-bottom: 8px; color: #d7dce5; }
+    p, li { margin: 0 0 8px; color: #d6dbe4; font-size: 14px; }
+    ol, ul { margin: 0; padding-left: 18px; }
     code {
-      background: #0c0e13;
+      background: #0b0d11;
       border: 1px solid var(--border);
       padding: 1px 6px;
       border-radius: 4px;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text);
     }
     .intl {
@@ -160,103 +191,110 @@
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
-    .intl p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
+    .intl p { color: var(--muted); font-size: 13px; margin: 0; }
+    footer { margin-top: 18px; text-align: center; font-size: 12px; color: var(--muted); }
+    footer a { color: var(--orange); text-decoration: none; }
+    @media (max-width: 680px) {
+      .cta-row { grid-template-columns: 1fr; }
+      .banner { height: 190px; }
     }
-    footer {
-      margin-top: 20px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Project Unlimited",
-    "alternateName": ["Project Unlimited TDU1", "OpenTDU CIS Server"],
+    "alternateName": ["Project Unlimited TDU 1", "OpenTDU 64-bit CIS Server"],
     "url": "https://projectunlimited.xyz/",
     "inLanguage": ["ru", "en", "zh", "hi"],
-    "description": "Non-commercial Test Drive Unlimited (TDU 1) online server powered by a custom 64-bit Vulkan OpenTDU fork for CIS (RU / BY / KZ).",
+    "description": "Unofficial non-commercial Test Drive Unlimited (TDU 1) community online server on a custom 64-bit Vulkan OpenTDU fork.",
     "sameAs": ["https://vk.ru/projectunlimited"]
   }
   </script>
 </head>
 <body>
   <div class="wrap">
-    <section class="hero">
-      <div class="badge"><span class="dot"></span> TDU 1 Server Online · Client 0.0.2 Beta</div>
-      <h1>Project Unlimited</h1>
-      <p class="lead">Некоммерческий СНГ-сервер <strong>Test Drive Unlimited (TDU 1)</strong> на базе собственного 64-битного форка <strong>OpenTDU (Vulkan)</strong>. Совместный фрирайд на Оаху, автообновление клиента через лаунчер и живые оповещения <code>TDU NEWS</code>.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://vk.cc/d5fojD">Скачать лаунчер (Windows x64)</a>
-        <a class="btn btn-ghost" href="https://vk.ru/projectunlimited">Группа ВК и инструкции по сборке</a>
+    <section class="shell">
+      <div class="topbar">
+        <div class="brand">
+          <img src="logo.png" alt="Project Unlimited logo">
+          <div>
+            <h1>Project Unlimited</h1>
+            <div class="sub">Неофициальный СНГ лаунчер · Test Drive Unlimited</div>
+            <a class="vk" href="https://vk.ru/projectunlimited">vk.ru/projectunlimited</a>
+          </div>
+        </div>
+        <div class="regions" aria-label="Regions">
+          <span class="pill active">RU</span>
+          <span class="pill">BY</span>
+          <span class="pill">KZ</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active">Test Drive Unlimited 1</div>
+        <div class="tab">TDU 2 • Soon</div>
+      </div>
+
+      <div class="banner">
+        <img src="logo2.jpg" alt="Project Unlimited — Test Drive Unlimited 1 &amp; 2 Oahu banner">
+      </div>
+
+      <div class="status-bar">
+        <span class="status-left"><span class="dot"></span> СЕРВЕР ОНЛАЙН · TDU 1 BETA</span>
+        <span class="status-right">Launcher v0.1.5 · Client 0.0.2 · Windows x64 / Vulkan</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-orange" href="https://vk.cc/d5fojD">Скачать лаунчер (Windows x64)</a>
+        <a class="btn btn-dark" href="https://vk.ru/projectunlimited">Группа ВК и инструкции</a>
       </div>
     </section>
 
     <section class="grid">
       <div class="card">
-        <div class="label">Engine / Runtime</div>
-        <div class="val">OpenTDU 64-bit Fork</div>
-        <div class="hint">Vulkan renderer, custom network &amp; session fixes</div>
-      </div>
-      <div class="card">
-        <div class="label">Access Policy</div>
-        <div class="val">RU / BY / KZ Default</div>
-        <div class="hint">Manual HWID exception via VK messages</div>
-      </div>
-      <div class="card">
-        <div class="label">Reference Base</div>
-        <div class="val">TDU Platinum 1.21</div>
-        <div class="hint">Also runs over vanilla or custom TDU 1 installs</div>
-      </div>
-      <div class="card">
-        <div class="label">Scope / Status</div>
-        <div class="val">TDU 1 Active Beta</div>
-        <div class="hint">TDU 2 server is not launched in this build</div>
-      </div>
-    </section>
-
-    <section class="split">
-      <div class="card">
-        <h2>Подключение (RU / СНГ)</h2>
+        <h2>Подключение</h2>
         <ol>
-          <li>Поставьте лёгкий установщик лаунчера поверх <code>TDU Platinum 1.21</code> (инструкция по базовой сборке закреплена в группе ВК) или поверх своей сборки TDU 1.</li>
-          <li>Откройте лаунчер, дождитесь проверки файлов и статуса <code>СЕРВЕР ОНЛАЙН</code> с пингом.</li>
-          <li>Нажмите <code>ИГРАТЬ ОНЛАЙН</code> для заезда на сервере или <code>Оффлайн</code> для локальной игры.</li>
+          <li>Поставьте лёгкий лаунчер поверх <code>TDU Platinum 1.21</code> (инструкция по базовой сборке закреплена в группе ВК) или поверх своей сборки TDU 1.</li>
+          <li>Дождитесь проверки файлов (<code>SHA-256</code>) и статуса <code>СЕРВЕР ОНЛАЙН</code>.</li>
+          <li>Нажмите <code>ИГРАТЬ ОНЛАЙН</code> или <code>Оффлайн</code> для локальной езды без сети.</li>
         </ol>
       </div>
       <div class="card">
-        <h2>System Requirements &amp; Support</h2>
-        <ol>
-          <li>OS: <code>Windows 10/11 x64</code>, RAM: <code>4 GB+</code>, GPU with <code>Vulkan</code> support.</li>
-          <li>Launcher verifies engine integrity via <code>SHA-256</code> and preserves local mod toggles (24h day/night cycle, Oahu pedestrians).</li>
-          <li>Bug reports (screenshot + Moscow time) and HWID whitelist requests: <a href="https://vk.ru/projectunlimited" style="color:var(--accent)">vk.ru/projectunlimited</a>.</li>
-        </ol>
+        <h2>Особенности клиента (64-bit Vulkan)</h2>
+        <ul>
+          <li>Управление светом: фары <code>L</code>, поворотники <code>[</code> / <code>]</code>, аварийка <code>G</code>.</li>
+          <li>Ходьба в интерьерах (1-е лицо): <code>Tab</code>, <code>WASD</code>, <code>Left Shift</code>, <code>Left Ctrl</code>, <code>E</code>.</li>
+          <li>Опции лаунчера: цикл дня и ночи (24 часа), пешеходы на улицах Оаху, рули с FFB.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Системные требования</h2>
+        <ul>
+          <li>ОС: <code>Windows 7 / 10 / 11 (64-bit)</code>, ОЗУ от <code>4 ГБ</code>.</li>
+          <li>Видеокарта с поддержкой <code>Vulkan</code>, место на диске ~<code>20 ГБ</code>.</li>
+          <li>Вход по умолчанию для РФ, Беларуси и Казахстана (ручное исключение по HWID — в сообщениях группы ВК).</li>
+        </ul>
       </div>
     </section>
 
     <section class="intl">
       <div class="card">
-        <div class="label">English · Europe &amp; US</div>
-        <p>Project Unlimited is a non-commercial Test Drive Unlimited (TDU 1) community server built on a custom 64-bit Vulkan OpenTDU fork, hosted in Moscow, Russia. Default login is filtered to RU, BY and KZ with Russian-language support; manual HWID exceptions are issued on request.</p>
+        <h2>English · Europe &amp; US</h2>
+        <p>Project Unlimited is an unofficial non-commercial Test Drive Unlimited (TDU 1) community server powered by a custom 64-bit Vulkan OpenTDU fork (reference base: TDU Platinum 1.21). Default access covers RU, BY and KZ with Russian support; manual HWID exceptions are available on request.</p>
       </div>
       <div class="card">
-        <div class="label">中文 · Test Drive Unlimited 联机</div>
-        <p>Project Unlimited 是基于自定义 64 位 Vulkan OpenTDU 分支的非商业《无限试驾》(Test Drive Unlimited / TDU 1) 社区联机服务器，托管于俄罗斯，默认开放 RU / BY / KZ 区域并支持通过 HWID 手动白名单接入。</p>
+        <h2>中文 · 无限试驾 TDU 1</h2>
+        <p>Project Unlimited 是基于自定义 64 位 Vulkan OpenTDU 分支的非商业《无限试驾》(Test Drive Unlimited / TDU 1) 社区联机服务器，默认开放 RU / BY / KZ 区域并支持通过 HWID 手动白名单接入。</p>
       </div>
       <div class="card">
-        <div class="label">हिन्दी · TDU 1 ऑनलाइन सर्वर</div>
+        <h2>हिन्दी · TDU 1 ऑनलाइन</h2>
         <p>Project Unlimited एक गैर-व्यावसायिक Test Drive Unlimited (TDU 1) कम्युनिटी सर्वर है जो 64-bit Vulkan OpenTDU फ़ॉर्क पर चलता है। डिफ़ॉल्ट प्रवेश RU / BY / KZ के लिए है और अनुरोध पर मैन्युअल HWID अनुमति दी जाती है।</p>
       </div>
     </section>
 
     <footer>
-      Project Unlimited · Non-commercial TDU 1 OpenTDU community project · <a href="https://vk.ru/projectunlimited">vk.ru/projectunlimited</a>
+      Project Unlimited · Unofficial TDU 1 OpenTDU community build · <a href="https://vk.ru/projectunlimited">vk.ru/projectunlimited</a>
     </footer>
   </div>
 </body>
