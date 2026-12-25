@@ -100,7 +100,9 @@
       text-transform: uppercase;
       text-align: center;
     }
-    .tab { padding: 12px; color: var(--muted); }
+    .tab { padding: 12px; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; font: inherit; text-transform: inherit; letter-spacing: inherit; }
+    .pill { cursor: pointer; font-family: inherit; }
+    .hidden { display: none !important; }
     .tab.active { color: var(--text); border-bottom: 2px solid var(--orange); }
     .banner {
       height: 295px;
@@ -225,15 +227,15 @@
           </div>
         </div>
         <div class="regions" aria-label="Regions">
-          <span class="pill active">RU</span>
-          <span class="pill">BY</span>
-          <span class="pill">KZ</span>
+          <button type="button" class="pill active" data-lang="ru">RU</button>
+          <button type="button" class="pill" data-lang="by">BY</button>
+          <button type="button" class="pill" data-lang="kz">KZ</button>
         </div>
       </div>
 
       <div class="tabs">
-        <div class="tab active">Test Drive Unlimited 1</div>
-        <div class="tab">TDU 2 • Soon</div>
+        <button type="button" class="tab active" data-tab="tdu1">Test Drive Unlimited 1</button>
+        <button type="button" class="tab" data-tab="tdu2">TDU 2 • Soon</button>
       </div>
 
       <div class="banner">
@@ -251,7 +253,12 @@
       </div>
     </section>
 
-    <section class="grid">
+    <section class="card hidden" id="tdu2-panel" style="margin-bottom:16px">
+      <h2 id="tdu2-title">TDU 2 • В разработке</h2>
+      <p id="tdu2-body">Сервер и клиентская интеграция Test Drive Unlimited 2 находятся в разработке в свободное время. Когда база TDU 1 будет доведена до стабильного состояния, поддержка TDU 2 появится здесь и в общем лаунчере.</p>
+    </section>
+
+    <section class="grid" id="tdu1-grid">
       <div class="card">
         <h2>Подключение</h2>
         <ol>
@@ -297,5 +304,83 @@
       Project Unlimited · Unofficial TDU 1 OpenTDU community build · <a href="https://vk.ru/projectunlimited">vk.ru/projectunlimited</a>
     </footer>
   </div>
+  <script id="pu-interactive">
+  (function () {
+    var dict = {
+      ru: {
+        sub: "Неофициальный СНГ лаунчер · Test Drive Unlimited",
+        status: "СЕРВЕР ОНЛАЙН · TDU 1 BETA",
+        cta1: "Скачать лаунчер (Windows x64)",
+        cta2: "Группа ВК и инструкции",
+        tdu2Title: "TDU 2 • В разработке",
+        tdu2Body: "Сервер и клиентская интеграция Test Drive Unlimited 2 находятся в разработке в свободное время. Когда база TDU 1 будет доведена до стабильного состояния, поддержка TDU 2 появится здесь и в общем лаунчере.",
+        h: ["Подключение", "Особенности клиента (64-bit Vulkan)", "Системные требования"]
+      },
+      by: {
+        sub: "Неафіцыйны СНД лаўнчар · Test Drive Unlimited",
+        status: "СЕРВЕР АНЛАЙН · TDU 1 BETA",
+        cta1: "Спампаваць лаўнчар (Windows x64)",
+        cta2: "Суполка УК і інструкцыі",
+        tdu2Title: "TDU 2 • У распрацоўцы",
+        tdu2Body: "Сервер і кліенцкая інтэграцыя Test Drive Unlimited 2 знаходзяцца ў распрацоўцы ў вольны час. Калі база TDU 1 будзе даведзена да стабільнай працы, падтрымка TDU 2 з'явіцца тут і ў агульным лаўнчары.",
+        h: ["Падключэнне", "Асаблівасці кліента (64-bit Vulkan)", "Сістэмныя патрабаванні"]
+      },
+      kz: {
+        sub: "Бейресми ТМД лаунчері · Test Drive Unlimited",
+        status: "СЕРВЕР ОНЛАЙН · TDU 1 BETA",
+        cta1: "Лаунчерді жүктеу (Windows x64)",
+        cta2: "ВК тобы және нұсқаулықтар",
+        tdu2Title: "TDU 2 • Әзірленуде",
+        tdu2Body: "Test Drive Unlimited 2 сервері мен клиенттік біріктіру бос уақытта әзірленіп жатыр. TDU 1 базасы тұрақты күйге жеткізілген соң, TDU 2 қолдауы осы бетке және ортақ лаунчерге қосылады.",
+        h: ["Қосылу", "Клиент ерекшеліктері (64-bit Vulkan)", "Жүйелік талаптар"]
+      }
+    };
+
+    function applyLang(code) {
+      var t = dict[code] || dict.ru;
+      document.documentElement.lang = code === "by" ? "be" : (code === "kz" ? "kk" : "ru");
+      var sub = document.querySelector(".brand .sub");
+      var st = document.querySelector(".status-left");
+      var c1 = document.querySelector(".btn-orange");
+      var c2 = document.querySelector(".btn-dark");
+      var hs = document.querySelectorAll("#tdu1-grid h2");
+      if (sub) sub.textContent = t.sub;
+      if (st) st.innerHTML = '<span class="dot"></span> ' + t.status;
+      if (c1) c1.textContent = t.cta1;
+      if (c2) c2.textContent = t.cta2;
+      document.getElementById("tdu2-title").textContent = t.tdu2Title;
+      document.getElementById("tdu2-body").textContent = t.tdu2Body;
+      for (var i = 0; i < hs.length && i < t.h.length; i++) {
+        hs[i].textContent = t.h[i];
+      }
+      document.querySelectorAll("[data-lang]").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === code);
+      });
+      try { localStorage.setItem("pu_lang", code); } catch (e) {}
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyLang(btn.getAttribute("data-lang"));
+      });
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var name = tab.getAttribute("data-tab");
+        document.querySelectorAll("[data-tab]").forEach(function (x) {
+          x.classList.toggle("active", x === tab);
+        });
+        document.getElementById("tdu1-grid").classList.toggle("hidden", name !== "tdu1");
+        document.getElementById("tdu2-panel").classList.toggle("hidden", name !== "tdu2");
+      });
+    });
+
+    try {
+      var saved = localStorage.getItem("pu_lang");
+      if (saved && dict[saved]) applyLang(saved);
+    } catch (e) {}
+  })();
+  </script>
 </body>
 </html>
