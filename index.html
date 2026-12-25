@@ -202,6 +202,11 @@
     @media (max-width: 680px) {
       .cta-row { grid-template-columns: 1fr; }
     }
+    .pu-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .pu-kpi .card { padding: 14px 18px; }
+    .pu-kpi .num { font-size: 11px; font-weight: 700; color: var(--orange); letter-spacing: 0.08em; }
+    .pu-kpi .ttl { font-size: 15px; font-weight: 700; color: var(--text); margin: 2px 0; }
+    .pu-kpi .dsc { font-size: 12px; color: var(--muted); }
   </style>
   <script type="application/ld+json">
   {
@@ -259,6 +264,13 @@
       <div id="tdu2-title" style="font-size:24px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text);margin-bottom:8px">TEST DRIVE UNLIMITED 2</div>
       <div id="tdu2-body" style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--orange);margin-bottom:20px">СКОРО В PROJECT UNLIMITED • IN DEVELOPMENT</div>
       <a href="https://vk.ru/projectunlimited" style="color:#f5c542;font-size:15px;font-weight:600;text-decoration:none">Перейти в vk.ru/projectunlimited ↗</a>
+    </section>
+
+    <section class="pu-kpi" aria-label="Key advantages">
+      <div class="card"><div class="num">01</div><div class="ttl">64-bit Vulkan</div><div class="dsc">Нативный форк OpenTDU вместо старого 32-битного exe</div></div>
+      <div class="card"><div class="num">02</div><div class="ttl">Без правки hosts</div><div class="dsc">Прямое подключение через лаунчер без Gamespy-костылей</div></div>
+      <div class="card"><div class="num">03</div><div class="ttl">Любая база TDU 1</div><div class="dsc">Эталон Platinum 1.21, ваниль или пользовательская сборка</div></div>
+      <div class="card"><div class="num">04</div><div class="ttl">Хост внутри РФ</div><div class="dsc">Низкий пинг для RU / BY / KZ и проверка файлов SHA-256</div></div>
     </section>
 
     <section class="grid" id="tdu1-grid">
